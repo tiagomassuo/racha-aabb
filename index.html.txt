@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Racha AABB</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0A2A66;
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #FFD100;
+    color: #0A2A66;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.container {
+    padding: 20px;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-confirmar {
+    background-color: #FFD100;
+    color: #0A2A66;
+}
+
+.btn-sortear {
+    background-color: white;
+    color: #0A2A66;
+}
+
+.lista {
+    margin-top: 20px;
+    text-align: left;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h2 {
+    color: #FFD100;
+}
+</style>
+</head>
+
+<body>
+
+<header>RACHA AABB ⚽</header>
+
+<div class="container">
+
+<input type="text" id="nome" placeholder="Digite seu nome">
+
+<br>
+
+<button class="btn-confirmar" onclick="confirmar()">Confirmar Presença</button>
+<button class="btn-sortear" onclick="sortear()">Sortear Times</button>
+
+<h2>Confirmados (máx 22)</h2>
+<div class="lista" id="confirmados"></div>
+
+<h2>Lista de Espera</h2>
+<div class="lista" id="espera"></div>
+
+<h2>Times Sorteados</h2>
+<div class="lista" id="times"></div>
+
+</div>
+
+<script>
+
+let jogadores = [];
+let limite = 22;
+
+function confirmar() {
+    let nome = document.getElementById("nome").value.trim();
+    if (!nome) return alert("Digite seu nome");
+
+    if (jogadores.includes(nome)) {
+        alert("Você já confirmou!");
+        return;
+    }
+
+    jogadores.push(nome);
+    document.getElementById("nome").value = "";
+    atualizarLista();
+}
+
+function atualizarLista() {
+    let confirmadosHTML = "";
+    let esperaHTML = "";
+
+    jogadores.forEach((j, index) => {
+        if (index < limite) {
+            confirmadosHTML += (index + 1) + ". " + j + "<br>";
+        } else {
+            esperaHTML += (index + 1) + ". " + j + "<br>";
+        }
+    });
+
+    document.getElementById("confirmados").innerHTML = confirmadosHTML;
+    document.getElementById("espera").innerHTML = esperaHTML;
+}
+
+function sortear() {
+    let confirmados = jogadores.slice(0, limite);
+
+    if (confirmados.length < 2) {
+        alert("Poucos jogadores para sortear!");
+        return;
+    }
+
+    confirmados.sort(() => Math.random() - 0.5);
+
+    let meio = Math.ceil(confirmados.length / 2);
+    let timeA = confirmados.slice(0, meio);
+    let timeB = confirmados.slice(meio);
+
+    document.getElementById("times").innerHTML =
+        "<strong>Time Azul</strong><br>" + timeA.join("<br>") +
+        "<br><br><strong>Time Amarelo</strong><br>" + timeB.join("<br>");
+}
+
+</script>
+
+</body>
+</html>
